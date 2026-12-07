@@ -1,0 +1,14 @@
+{
+  "name": "android-checklist",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "./gradlew assembleDebug",
+    "e2e": "node ../../src/cli.ts test",
+    "test": "npm run build && npm run e2e"
+  },
+  "devDependencies": {
+    "@luke-h1/e2e-engine": "link:../.."
+  }
+}

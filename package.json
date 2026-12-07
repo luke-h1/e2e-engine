@@ -1,5 +1,5 @@
 {
-  "name": "e2e-engine",
+  "name": "@luke-h1/e2e-engine",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -17,7 +17,8 @@
     "format:check": "oxfmt --check",
     "format:fix": "oxfmt",
     "lint:check": "oxlint -c oxlint.config.ts && ast-grep test && ast-grep scan",
-    "lint:fix": "oxlint -c oxlint.config.ts --fix"
+    "lint:fix": "oxlint -c oxlint.config.ts --fix",
+    "e2e:examples": "./e2e-examples.sh"
   },
   "dependencies": {
     "agent-device": "0.21.46"

@@ -24,7 +24,12 @@ export interface Interruption {
 interface InterruptionsByPlatform extends Record<Platform, Interruption[]> {}
 
 export const defaultInterruptions: InterruptionsByPlatform = {
-  ios: [{ when: by.text('Save Password?'), tap: by.text('Not Now') }],
+  ios: [
+    {
+      when: by.text('Save Password?', 'statictext'),
+      tap: by.text('Not Now', 'button'),
+    },
+  ],
   android: [],
 };
 

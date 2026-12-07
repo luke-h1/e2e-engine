@@ -30,6 +30,13 @@ export interface Driver {
   close(): Promise<void>;
 }
 
+export class AmbiguousMatchError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'AmbiguousMatchError';
+  }
+}
+
 export class NotFoundError extends Error {
   constructor(message: string) {
     super(message);
@@ -42,9 +49,15 @@ async function call<T>(fn: () => Promise<T>): Promise<T> {
     return await fn();
   } catch (error) {
     const n = normalizeAgentDeviceError(error);
-    throw n.message.startsWith('Selector did not match')
-      ? new NotFoundError(n.message)
-      : new Error(`${n.code}: ${n.message}`);
+    if (n.message.startsWith('Selector did not match')) {
+      throw new NotFoundError(n.message);
+    }
+
+    if (n.code === 'AMBIGUOUS_MATCH') {
+      throw new AmbiguousMatchError(n.message);
+    }
+
+    throw new Error(`${n.code}: ${n.message}`);
   }
 }
 
@@ -95,6 +108,10 @@ export class AgentDeviceDriver implements Driver {
     } catch (err) {
       if (err instanceof NotFoundError) {
         return false;
+      }
+
+      if (err instanceof AmbiguousMatchError) {
+        return true;
       }
 
       throw err;

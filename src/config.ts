@@ -55,14 +55,14 @@ export interface Config {
    * Per test, in milliseconds.
    */
   timeout?: number;
-  /** 
-   * How long actions and assertions wait for an element. 
+  /**
+   * How long actions and assertions wait for an element.
    */
   expectTimeout?: number;
   retries?: number;
   workers?: number;
-  /** 
-   * Where failure screenshots and view hierarchies go. 
+  /**
+   * Where failure screenshots and view hierarchies go.
    */
   outputDir?: string;
   reporters?: ReporterConfig[];

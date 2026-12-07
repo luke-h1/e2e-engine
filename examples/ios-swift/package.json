@@ -1,0 +1,14 @@
+{
+  "name": "ios-swift-checklist",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "xcodegen generate && xcodebuild -project Checklist.xcodeproj -scheme Checklist -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build",
+    "e2e": "node ../../src/cli.ts test",
+    "test": "npm run build && npm run e2e"
+  },
+  "devDependencies": {
+    "@luke-h1/e2e-engine": "link:../.."
+  }
+}

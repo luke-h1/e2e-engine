@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Checklist",
+    "slug": "expo-checklist",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "expochecklist",
+    "userInterfaceStyle": "light",
+    "ios": { "bundleIdentifier": "dev.lho.expochecklist" },
+    "android": { "package": "dev.lho.expochecklist" },
+    "plugins": ["expo-router"]
+  }
+}

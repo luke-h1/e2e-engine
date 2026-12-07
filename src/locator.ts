@@ -1,21 +1,32 @@
 export type Platform = 'ios' | 'android';
 
-export type Locator =
-  | { kind: 'id'; value: string }
-  | { kind: 'text'; value: string }
-  | { kind: 'label'; value: string };
+export interface Locator {
+  kind: 'id' | 'text' | 'label';
+  value: string;
+  role?: string | undefined;
+}
 
 export const by = {
   id: (value: string): Locator => ({ kind: 'id', value }),
-  text: (value: string): Locator => ({ kind: 'text', value }),
-  label: (value: string): Locator => ({ kind: 'label', value }),
+  text: (value: string, role?: string): Locator => ({
+    kind: 'text',
+    value,
+    role,
+  }),
+  label: (value: string, role?: string): Locator => ({
+    kind: 'label',
+    value,
+    role,
+  }),
 };
 
 export function describeLocator(l: Locator): string {
-  return `by.${l.kind}(${JSON.stringify(l.value)})`;
+  const role = l.role ? `, ${JSON.stringify(l.role)}` : '';
+  return `by.${l.kind}(${JSON.stringify(l.value)}${role})`;
 }
 
 export function toAgentDeviceSelector(l: Locator, actionable = false): string {
   const quoted = `"${l.value.replaceAll('\\', '\\\\').replaceAll('"', '\\"')}"`;
-  return `${l.kind}=${quoted}${actionable ? ' enabled' : ''}`;
+  const role = l.role ? ` role=${l.role}` : '';
+  return `${l.kind}=${quoted}${role}${actionable ? ' enabled' : ''}`;
 }
