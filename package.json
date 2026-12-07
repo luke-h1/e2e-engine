@@ -1,0 +1,40 @@
+{
+  "name": "e2e-engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "e2e": "./bin/e2e.js"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "ts:check": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json",
+    "e2e": "node src/cli.ts",
+    "format:check": "oxfmt --check",
+    "format:fix": "oxfmt",
+    "lint:check": "oxlint -c oxlint.config.ts && ast-grep test && ast-grep scan",
+    "lint:fix": "oxlint -c oxlint.config.ts --fix"
+  },
+  "dependencies": {
+    "agent-device": "0.21.46"
+  },
+  "devDependencies": {
+    "@ast-grep/cli": "^0.43.0",
+    "@eslint/js": "^10.0.1",
+    "@oxlint/plugins": "1.96.0",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "oxfmt": "0.71.0",
+    "oxlint": "1.96.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  },
+  "trustedDependencies": [
+    "@ast-grep/cli"
+  ]
+}

@@ -1,0 +1,9 @@
+node_modules
+dist
+reports
+examples/*/build
+examples/android-kotlin/.gradle
+examples/android-kotlin/app/build
+examples/android-kotlin/local.properties
+examples/ios-swift/Checklist.xcodeproj
+examples/*/reports
